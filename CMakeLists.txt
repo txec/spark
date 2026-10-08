@@ -23,6 +23,7 @@ add_executable(spark
   src/modules/inject.cpp
   src/modules/fhandle.cpp
   src/modules/browser.cpp
+  src/modules/gecko.cpp
   src/modules/package.cpp
   src/modules/report.cpp
   src/modules/dtoken.cpp
@@ -35,6 +36,21 @@ target_include_directories(spark PRIVATE src)
 add_library(abdec SHARED src/abdec/abdec.cpp)
 target_include_directories(abdec PRIVATE src)
 target_link_libraries(abdec PRIVATE ole32 oleaut32)
+
+# DLL embebida cifrada: abdec.dll -> abdec_blob.cpp (kAbdec) via powershell
+find_program(POWERSHELL_EXE powershell)
+if(POWERSHELL_EXE)
+  add_custom_command(
+    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/abdec_blob.cpp
+    COMMAND ${POWERSHELL_EXE} -NoProfile -ExecutionPolicy Bypass
+            -File ${CMAKE_CURRENT_SOURCE_DIR}/tools/enc_abdec.ps1
+            -In $<TARGET_FILE:abdec> -Out ${CMAKE_CURRENT_BINARY_DIR}/abdec_blob.cpp
+    DEPENDS abdec ${CMAKE_CURRENT_SOURCE_DIR}/tools/enc_abdec.ps1
+    COMMENT "Cifrando abdec.dll embebida"
+    VERBATIM)
+  target_sources(spark PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/abdec_blob.cpp)
+  add_dependencies(spark abdec)
+endif()
 
 if(MSVC)
   target_compile_options(spark PRIVATE /O1 /EHsc)

