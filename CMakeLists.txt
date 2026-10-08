@@ -1,0 +1,48 @@
+cmake_minimum_required(VERSION 3.20)
+project(spark CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_compile_definitions(UNICODE _UNICODE)
+
+add_executable(spark
+  src/main.cpp
+  src/utils/str.cpp
+  src/utils/url.cpp
+  src/utils/crypto.cpp
+  src/net/http.cpp
+  src/net/multipart.cpp
+  src/modules/sysinfo.cpp
+  src/modules/geo.cpp
+  src/modules/clipboard.cpp
+  src/modules/screenshot.cpp
+  src/modules/minidb.cpp
+  src/modules/minijson.cpp
+  src/modules/appbound.cpp
+  src/modules/inject.cpp
+  src/modules/fhandle.cpp
+  src/modules/browser.cpp
+  src/modules/package.cpp
+  src/modules/report.cpp
+  src/modules/dtoken.cpp
+  src/modules/telegram.cpp
+  src/modules/discord.cpp
+)
+
+target_include_directories(spark PRIVATE src)
+
+add_library(abdec SHARED src/abdec/abdec.cpp)
+target_include_directories(abdec PRIVATE src)
+target_link_libraries(abdec PRIVATE ole32 oleaut32)
+
+if(MSVC)
+  target_compile_options(spark PRIVATE /O1 /EHsc)
+  set_target_properties(spark PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded")
+else()
+  target_compile_options(spark PRIVATE -O2 -s)
+  target_link_options(spark PRIVATE -static-libstdc++ -static-libgcc -s)
+endif()
+
+target_link_libraries(spark PRIVATE
+  winhttp gdiplus gdi32 user32 advapi32 ws2_32 iphlpapi ole32 oleaut32 crypt32 bcrypt psapi)
