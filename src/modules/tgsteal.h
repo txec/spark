@@ -1,19 +1,19 @@
-#pragma once
+﻿#pragma once
 #include <string>
 #include <vector>
 #include <cstdint>
 
 struct TgFile {
-    std::string rel;                 // "tdata/D877.../map0" relativo a Telegram Desktop/
+    std::string rel;
     std::vector<uint8_t> data;
 };
 
 struct TgOut {
     bool found = false;
-    std::string tdataPath;           // ruta base detectada
-    std::string phone;               // "+34123456789" o ""
-    std::string account;             // "@user" o "Nombre Apellido" o ""
-    std::string username;            // sin @, o ""
+    std::string tdataPath;
+    std::string phone;
+    std::string account;
+    std::string username;
     int nfiles = 0;
     std::vector<TgFile> files;
     std::string summary;

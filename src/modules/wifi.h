@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <string>
 #include <vector>
 #include <cstdint>
@@ -7,11 +7,11 @@ struct WifiNet {
     std::string ssid;
     std::string auth;
     std::string cipher;
-    std::string password;  // "" si requiere admin / ausente
+    std::string password;
 };
 
 struct WifiFile {
-    std::string rel;  // "Wifi/Profiles/<Guid>_<file>.xml"
+    std::string rel;
     std::vector<uint8_t> data;
 };
 

@@ -1,10 +1,8 @@
-param(
+﻿param(
     [Parameter(Mandatory = $true)][string]$In,
     [Parameter(Mandatory = $true)][string]$Out
 )
 $ErrorActionPreference = "Stop"
-# Cifrado stream reversible: b[i] ^= K[i%16] ^ ((i*0x5D+0x17) & 0xFF)
-# (misma formula en inject.cpp:DecryptAbdec)
 $K = [byte[]](0x7E, 0x2B, 0xC4, 0x91, 0x55, 0x0F, 0xA3, 0x6D,
                0xE8, 0x34, 0x9B, 0xC0, 0x12, 0x77, 0x4A, 0xDD)
 $raw = [System.IO.File]::ReadAllBytes($In)

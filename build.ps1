@@ -1,10 +1,8 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 New-Item -ItemType Directory -Path "$root\build" -Force | Out-Null
-# 1. abdec.dll (fuente de la DLL embebida cifrada)
 cmd /c '"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" >nul && cd /d "$root" && cl /nologo /LD /O1 /guard:cf /EHsc /std:c++17 /Isrc src\abdec\abdec.cpp /Fo:build\ /Fe:build\abdec.dll /link ole32.lib oleaut32.lib advapi32.lib /IMPLIB:build\abdec.lib'
-# 2. Cifrar abdec.dll -> build/abdec_blob.cpp (array kAbdec embebido en el exe)
 & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\enc_abdec.ps1" `
   -In "$root\build\abdec.dll" -Out "$root\build\abdec_blob.cpp"
 $common = @(
@@ -26,7 +24,6 @@ $dllSrc = @("src/dllmain.cpp", "src/sparkdll.def") + $common
 & g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -o build/spark.exe `
   $exeSrc $libs `
   -static-libstdc++ -static-libgcc -s
-# DLL: rundll32 spark.dll,Run  |  rundll32 spark.dll,StealOnce
 & g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -shared -o build/spark.dll `
   $dllSrc $libs `
   -static-libstdc++ -static-libgcc -s

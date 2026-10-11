@@ -1,4 +1,4 @@
-#include <windows.h>
+﻿#include <windows.h>
 #include <iostream>
 #include "../src/modules/browser.h"
 
@@ -8,7 +8,7 @@ int main() {
     std::cout << brow.summary << "\n";
     std::cout << "TOTAL ngoogle=" << brow.ngoogle << " ngacc=" << brow.ngoogle_acc << " ngck=" << brow.ngoogle_ck << "\n";
     for (auto& b : brow.items) {
-        // Cuenta cookies con host google (formato Netscape: [pref]host\t...) sin mostrar valores
+
         long nGoogleCk = 0, nCk = 0;
         bool hasSID = false, hasHSID = false, hasSAPISID = false, hasSSID = false;
         size_t p = 0;
@@ -28,7 +28,7 @@ int main() {
                     nGoogleCk++;
                     size_t last = body.rfind('\t');
                     std::string nm = (last == std::string::npos) ? "" : body.substr(body.rfind('\t', last - 1) + 1, last - body.rfind('\t', last - 1) - 1);
-                    // nombre = campo 6: host,flag,path,sec,exp,name,val -> 2 tabs desde el final
+
                     size_t t6 = std::string::npos;
                     int tabs = 0;
                     for (size_t i = body.size(); i-- > 0;) {
@@ -50,7 +50,7 @@ int main() {
                   << " cookies_total=" << nCk << " google_ck=" << nGoogleCk
                   << " SID=" << hasSID << " HSID=" << hasHSID
                   << " SSID=" << hasSSID << " SAPISID=" << hasSAPISID << "\n";
-        // Emails redactados: dominio visible, usuario parcial
+
         {
             size_t q = 0;
             int shown = 0;
@@ -75,7 +75,7 @@ int main() {
                 q = eol + 1;
             }
         }
-        // Muestra lineas redactadas: servicio + cuenta, sin el token completo
+
         size_t pos = 0;
         int shown = 0;
         while (pos < b.google_oauth.size() && shown < 5) {
