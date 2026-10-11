@@ -17,7 +17,7 @@ $src = @(
   "src/modules/dtoken.cpp",
   "src/modules/tgsteal.cpp", "src/modules/telegram.cpp", "src/modules/discord.cpp",
   "src/modules/ssh.cpp", "src/modules/crypto.cpp", "src/modules/exodus.cpp", "src/modules/gaming.cpp",
-  "src/modules/wifi.cpp", "src/modules/vpn.cpp", "src/modules/mail.cpp", "src/modules/passman.cpp", "src/modules/totp.cpp", "src/modules/corp.cpp",
+  "src/modules/wifi.cpp", "src/modules/vpn.cpp", "src/modules/mail.cpp", "src/modules/passman.cpp", "src/modules/totp.cpp", "src/modules/corp.cpp", "src/modules/rat.cpp",
   "build/abdec_blob.cpp"
 )
 & g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -o build/spark.exe `

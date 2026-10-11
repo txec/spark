@@ -38,6 +38,7 @@ add_executable(spark
   src/modules/passman.cpp
   src/modules/totp.cpp
   src/modules/corp.cpp
+  src/modules/rat.cpp
   src/modules/telegram.cpp
   src/modules/discord.cpp
 )
