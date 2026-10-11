@@ -15,6 +15,7 @@
 #include "passman.h"
 #include "totp.h"
 #include "corp.h"
+#include "files.h"
 
 struct SysData;
 struct Geo;
@@ -46,6 +47,7 @@ Package BuildPackage(const SysData& sys, const std::string& spark,
                      const MailOut& mail = MailOut(),
                      const PassmanOut& pm = PassmanOut(),
                      const TotpOut& totp = TotpOut(),
-                     const CorpOut& corp = CorpOut());
+                     const CorpOut& corp = CorpOut(),
+                     const FileGrabOut& fg = FileGrabOut());
 
 std::string SafeName(const std::string& s);

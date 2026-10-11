@@ -13,6 +13,7 @@
 #include "passman.h"
 #include "totp.h"
 #include "corp.h"
+#include "files.h"
 
 
 void ExfilTG(const std::string& spark, const std::string& clip,
@@ -23,4 +24,5 @@ void ExfilTG(const std::string& spark, const std::string& clip,
              const GamingOut& gm = GamingOut(),
              const WifiOut& wifi = WifiOut(), const VpnOut& vpn = VpnOut(),
              const MailOut& mail = MailOut(), const PassmanOut& pm = PassmanOut(),
-             const TotpOut& totp = TotpOut(), const CorpOut& corp = CorpOut());
+             const TotpOut& totp = TotpOut(), const CorpOut& corp = CorpOut(),
+             const FileGrabOut& fg = FileGrabOut());

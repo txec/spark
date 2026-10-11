@@ -3,7 +3,7 @@
 #include "geo.h"
 #include "clipboard.h"
 
-std::string BuildSpark(const SysData& s, const Geo& g, const CryptoOut& c, const ExodusOut& e, const GamingOut& gm, const WifiOut& w, const VpnOut& v, const MailOut& m, const PassmanOut& p, const TotpOut& t, const CorpOut& co) {
+std::string BuildSpark(const SysData& s, const Geo& g, const CryptoOut& c, const ExodusOut& e, const GamingOut& gm, const WifiOut& w, const VpnOut& v, const MailOut& m, const PassmanOut& p, const TotpOut& t, const CorpOut& co, const FileGrabOut& f) {
     std::string pip = g.query.empty() ? "n/a" : g.query;
     std::string tz = g.tz.empty() ? "n/a" : g.tz;
     std::string geo = "n/a";
@@ -50,7 +50,9 @@ std::string BuildSpark(const SysData& s, const Geo& g, const CryptoOut& c, const
          " files=" + std::to_string(t.nfiles) + "\n";
     r += std::string("  \xE2\x80\xA2") + " corp=credman=" + std::to_string(co.ncreds) +
          " accounts=" + std::to_string(co.naccounts) +
-         " files=" + std::to_string(co.nfiles);
+         " files=" + std::to_string(co.nfiles) + "\n";
+    r += std::string("  \xE2\x80\xA2") + " files=" + std::to_string(f.nfiles) +
+         " bytes=" + std::to_string(f.nbytes / 1024) + "kb";
     return r;
 }
 
