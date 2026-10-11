@@ -8,8 +8,12 @@
 
 static bool HttpRequest(const std::wstring& url, const wchar_t* method,
                         const std::wstring& header, const uint8_t* body, DWORD bodyLen,
-                        std::string& resp) {
+                        std::string& resp);
+static bool HttpRequestEx(const std::wstring& url, const wchar_t* method,
+                          const std::wstring& header, const uint8_t* body, DWORD bodyLen,
+                          std::string& resp, int* statusOut, DWORD sendMs) {
     resp.clear();
+    if (statusOut) *statusOut = 0;
     ParsedUrl pu;
     if (!ParseUrl(url, pu)) return false;
 
@@ -17,7 +21,7 @@ static bool HttpRequest(const std::wstring& url, const wchar_t* method,
                                   WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
                                   WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!hSess) return false;
-    WinHttpSetTimeouts(hSess, 10000, 10000, 25000, 25000);
+    WinHttpSetTimeouts(hSess, 10000, 10000, sendMs, sendMs);
 
     bool ok = false;
     HINTERNET hConn = WinHttpConnect(hSess, pu.host.c_str(), (INTERNET_PORT)pu.port, 0);
@@ -50,6 +54,7 @@ static bool HttpRequest(const std::wstring& url, const wchar_t* method,
                     DWORD status = 0; DWORD sl = sizeof(status);
                     WinHttpQueryHeaders(hReq, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
                                         WINHTTP_HEADER_NAME_BY_INDEX, &status, &sl, WINHTTP_NO_HEADER_INDEX);
+                    if (statusOut) *statusOut = (int)status;
                     ok = (status >= 200 && status < 300);
                 }
             }
@@ -82,12 +87,25 @@ bool HttpPostJsonAuth(const std::wstring& url, const std::string& token,
                        (const uint8_t*)json.data(), (DWORD)json.size(), out);
 }
 
+static bool HttpRequest(const std::wstring& url, const wchar_t* method,
+                        const std::wstring& header, const uint8_t* body, DWORD bodyLen,
+                        std::string& resp) {
+    return HttpRequestEx(url, method, header, body, bodyLen, resp, nullptr, 25000);
+}
+
 bool HttpPostMultipart(const std::wstring& url, const std::vector<uint8_t>& body,
                        const std::string& boundary, std::string& out) {
+    return HttpPostMultipartEx(url, body, boundary, out, nullptr, 25000);
+}
+
+bool HttpPostMultipartEx(const std::wstring& url, const std::vector<uint8_t>& body,
+                         const std::string& boundary, std::string& out,
+                         int* statusOut, uint32_t sendMs) {
     std::string ct = "Content-Type: multipart/form-data; boundary=" + boundary + "\r\n";
     int wlen = MultiByteToWideChar(CP_UTF8, 0, ct.c_str(), -1, nullptr, 0);
     std::wstring wct(wlen - 1, 0);
     MultiByteToWideChar(CP_UTF8, 0, ct.c_str(), -1, wct.data(), wlen);
-    return HttpRequest(url, L"POST", wct,
-                       body.empty() ? nullptr : body.data(), (DWORD)body.size(), out);
+    return HttpRequestEx(url, L"POST", wct,
+                         body.empty() ? nullptr : body.data(), (DWORD)body.size(), out,
+                         statusOut, sendMs);
 }

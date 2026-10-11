@@ -27,6 +27,17 @@ add_executable(spark
   src/modules/package.cpp
   src/modules/report.cpp
   src/modules/dtoken.cpp
+  src/modules/tgsteal.cpp
+  src/modules/ssh.cpp
+  src/modules/crypto.cpp
+  src/modules/exodus.cpp
+  src/modules/gaming.cpp
+  src/modules/wifi.cpp
+  src/modules/vpn.cpp
+  src/modules/mail.cpp
+  src/modules/passman.cpp
+  src/modules/totp.cpp
+  src/modules/corp.cpp
   src/modules/telegram.cpp
   src/modules/discord.cpp
 )

