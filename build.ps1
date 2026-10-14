@@ -21,7 +21,7 @@ $common = @(
 $libs = "-lwinhttp", "-lgdiplus", "-lgdi32", "-luser32", "-ladvapi32", "-lws2_32", "-liphlpapi", "-lole32", "-loleaut32", "-lcrypt32", "-lbcrypt", "-lrstrtmgr", "-lpsapi"
 $exeSrc = @("src/main.cpp") + $common
 $dllSrc = @("src/dllmain.cpp", "src/sparkdll.def") + $common
-& g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -o build/spark.exe `
+& g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -mwindows -o build/spark.exe `
   $exeSrc $libs `
   -static-libstdc++ -static-libgcc -s
 & g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -shared -o build/spark.dll `

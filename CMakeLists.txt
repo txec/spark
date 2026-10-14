@@ -44,7 +44,7 @@ set(SPARK_COMMON
   src/modules/discord.cpp
 )
 
-add_executable(spark src/main.cpp ${SPARK_COMMON})
+add_executable(spark WIN32 src/main.cpp ${SPARK_COMMON})
 
 add_library(sparkdll SHARED src/dllmain.cpp src/sparkdll.def ${SPARK_COMMON})
 set_target_properties(sparkdll PROPERTIES OUTPUT_NAME "spark")
