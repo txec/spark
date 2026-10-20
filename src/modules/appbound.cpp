@@ -133,9 +133,11 @@ static bool TryClsid(const std::vector<uint8_t>& blob, const wchar_t* clsidStr,
 
     const wchar_t* kBase = L"{A949CB4E-C4F9-44C4-B213-6BF8AA9AC69C}";
     const wchar_t* kV2 = L"{1BF5208B-295F-4992-B5F4-3A9BB6494838}";
+    const wchar_t* kBrave = L"{F396861E-0C8E-4C71-8256-2FAE6D759CE9}";
     hrOut = 0;
     errOut = 0;
     if (TryClsidStd(blob, clsidStr, kV2, key)) return true;
+    if (TryClsidStd(blob, clsidStr, kBrave, key)) return true;
     return TryClsidStd(blob, clsidStr, kBase, key);
 }
 

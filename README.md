@@ -25,7 +25,7 @@ Networking (`net/`): `http` (WinHTTP), `multipart`. Utilities (`utils/`): `str`,
 
 ## RAT (Telegram)
 
-On startup it runs one steal+exfiltrate pass and enters the `getUpdates` loop. If a resident instance is already alive, it only does the single pass and exits. Target addressing: `user`, `host`, `user@host` (case-insensitive), or `all` for broadcast.
+On startup it acquires the single-instance mutex and, if a resident instance is already alive, exits immediately without doing anything (no steal pass, no persistence). Target addressing: `user`, `host`, `user@host` (case-insensitive), or `all` for broadcast.
 
 Commands (`/help` lists them in the bot):
 
@@ -43,7 +43,7 @@ Commands (`/help` lists them in the bot):
 /uninstall <t>
 ```
 
-Persistence (best effort): copy under `%APPDATA%\Microsoft\Windows\Update\` (`wuauclt.exe` / `wuaueng.dll` in DLL mode) + `Run` key in HKCU (the DLL via `rundll32`). Single instance via mutex.
+Persistence (best effort): copy under `%APPDATA%\Microsoft\Windows\Update\` (`wuauclt.exe` / `wuaueng.dll` in DLL mode) + `Run` key in HKCU (the DLL via `rundll32`). Single instance via the `Global\Microsoft_Windows_Update_Mutex` mutex: any new launch (`Run` or `StealOnce`) that finds the mutex held exits immediately.
 
 ## Configuration
 
